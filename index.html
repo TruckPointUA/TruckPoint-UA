@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -12,186 +13,126 @@
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#061A33">
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-background:#0d1117;
-color:white;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
+body {
+    background: #0d1117;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.login-box{
-
-width:90%;
-max-width:420px;
-background:#161b22;
-padding:35px;
-border-radius:20px;
-box-shadow:0 0 25px #0099ff55;
-
+.login-box {
+    width: 90%;
+    max-width: 420px;
+    background: #161b22;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #0099ff55;
 }
 
-.logo{
-
-text-align:center;
-font-size:38px;
-font-weight:700;
-color:#00bfff;
-margin-bottom:20px;
-
+.logo {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 700;
+    color: #00bfff;
+    margin-bottom: 20px;
 }
 
-h2{
-text-align:center;
-margin-bottom:25px;
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-
-input{
-
-width:100%;
-padding:15px;
-margin-bottom:15px;
-border-radius:12px;
-border:none;
-font-size:16px;
-
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
 }
 
-
-button{
-
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-background:#0099ff;
-color:white;
-font-size:18px;
-cursor:pointer;
-
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #0099ff;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
 }
 
-
-button:hover{
-
-background:#0077cc;
-
+button:hover {
+    background: #0077cc;
 }
 
-
-.register{
-
-text-align:center;
-margin-top:20px;
-
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
-
-.register a{
-
-color:#00bfff;
-text-decoration:none;
-
+.register {
+    text-align: center;
+    margin-top: 20px;
 }
 
-/* =========================
-   ЕКРАН ПЕРЕВІРКИ КОРИСТУВАЧА
-========================= */
-
-#loadingScreen{
-
-    position:fixed;
-
-    inset:0;
-
-    background:#bac2ce;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    z-index:999999;
-
+.register a {
+    color: #00bfff;
+    text-decoration: none;
 }
 
-
-/* КРУГ ОЧІКУВАННЯ */
-
-.loader{
-
-    width:55px;
-
-    height:55px;
-
-    border:5px solid rgba(0,191,255,0.20);
-
-    border-top:5px solid #00bfff;
-
-    border-radius:50%;
-
-    animation:spin 0.8s linear infinite;
-
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: #bac2ce;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
 }
 
-
-@keyframes spin{
-
-    0%{
-
-        transform:rotate(0deg);
-
-    }
-
-    100%{
-
-        transform:rotate(360deg);
-
-    }
-
+.loader {
+    width: 55px;
+    height: 55px;
+    border: 5px solid rgba(0,191,255,0.20);
+    border-top: 5px solid #00bfff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
 }
 
-
-/* Спочатку вікно входу приховане */
-
-#loginBox{
-
-    display:none;
-
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
+#loginBox {
+    display: none;
+}
 </style>
-
 </head>
 
 <body>
 
 <div id="loadingScreen">
-
     <div class="loader"></div>
-
 </div>
-
 
 <div class="login-box" id="loginBox">
 
-    <div class="logo">
-        TruckPoint UA
-    </div>
+    <div class="logo">TruckPoint UA</div>
 
     <h2>🔑 Вхід</h2>
 
@@ -199,106 +140,95 @@ text-decoration:none;
 
     <input id="password" type="password" placeholder="Пароль">
 
-    <button onclick="login()">
+    <button type="button" id="loginButton" onclick="login()">
         Увійти
     </button>
 
     <div class="register">
-
         Новий користувач?
-
         <br>
-
         <a href="Реєстрація.html">
             📝 Створити акаунт
         </a>
-
     </div>
 
 </div>
 
-
-
-
 <script>
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAzOpcu7kdg0y8xwqD0oKk4eMfFSK946n4",
-  authDomain: "truckpoint-ua.firebaseapp.com",
-  databaseURL: "https://truckpoint-ua-default-rtdb.firebaseio.com",
-  projectId: "truckpoint-ua",
-  storageBucket: "truckpoint-ua.firebasestorage.app",
-  messagingSenderId: "992372126132",
-  appId: "1:992372126132:web:3378b6b1794066132d42e1"
+    apiKey: "AIzaSyAzOpcu7kdg0y8xwqD0oKk4eMfFSK946n4",
+    authDomain: "truckpoint-ua.firebaseapp.com",
+    databaseURL: "https://truckpoint-ua-default-rtdb.firebaseio.com",
+    projectId: "truckpoint-ua",
+    storageBucket: "truckpoint-ua.firebasestorage.app",
+    messagingSenderId: "992372126132",
+    appId: "1:992372126132:web:3378b6b1794066132d42e1"
 };
 
 firebase.initializeApp(firebaseConfig);
 
-
 const auth = firebase.auth();
 const db = firebase.database();
 
-auth.setPersistence(
-    firebase.auth.Auth.Persistence.LOCAL
-).catch((error) => {
+let loginInProgress = false;
 
-    console.error(
-        "Помилка збереження авторизації:",
-        error
-    );
+// Показати сторінку входу
+function showLogin() {
+    document.getElementById("loadingScreen").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+}
 
-});
+// Перевірка авторизації
+async function initializeAuth() {
 
+    try {
 
+        await auth.setPersistence(
+            firebase.auth.Auth.Persistence.LOCAL
+        );
 
-auth.onAuthStateChanged((user) => {
+    } catch (error) {
 
-    if (user) {
+        console.error("Помилка збереження авторизації:", error);
 
-        // Користувач знайдений
-        // Одразу відкриваємо головну
-
-        window.location.replace("Головна.html");
-
-        return;
     }
 
+    auth.onAuthStateChanged((user) => {
 
-    // Користувача немає
+        // Якщо зараз виконується ручний вхід,
+        // не перериваємо його перенаправленням.
+        if (loginInProgress) {
+            return;
+        }
 
-    const showLogin =
-        localStorage.getItem("showLoginAfterLogout") === "true";
+        if (user) {
 
+            // Користувач уже авторизований
+            window.location.replace("Головна.html");
 
-    if (showLogin) {
+            return;
+        }
 
-        // Користувач вийшов
-        // Показуємо логін
+        // Користувач не авторизований.
+        // Завжди показуємо сторінку входу.
+        // Автоматичного переходу на реєстрацію більше немає.
 
-        document.getElementById("loadingScreen").style.display =
-            "none";
+        showLogin();
 
-        document.getElementById("loginBox").style.display =
-            "block";
+    });
 
-        return;
-    }
+}
 
+// ВХІД
+async function login() {
 
-    // Новий користувач
+    if (loginInProgress) return;
 
-    window.location.replace("Реєстрація.html");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-});
-
-function login() {
-
-    const email =
-        document.getElementById("email").value.trim();
-
-    const password =
-        document.getElementById("password").value;
-
+    const button = document.getElementById("loginButton");
 
     if (!email || !password) {
 
@@ -307,76 +237,112 @@ function login() {
         return;
     }
 
+    loginInProgress = true;
 
-    auth.signInWithEmailAndPassword(
-        email,
-        password
-    )
+    button.disabled = true;
+    button.textContent = "Вхід...";
 
-    .then(async (userCredential) => {
+    try {
 
-        const uid =
-            userCredential.user.uid;
-
-
-        const snap =
-            await db.ref("users/" + uid).once("value");
-
-
-        if (snap.exists()) {
-
-            const user = snap.val();
-
-            localStorage.setItem(
-                "userName",
-                user.name || ""
+        // Авторизація Firebase
+        const userCredential =
+            await auth.signInWithEmailAndPassword(
+                email,
+                password
             );
 
-            localStorage.setItem(
-                "userSurname",
-                user.surname || ""
-            );
+        const uid = userCredential.user.uid;
+
+        // Завантаження даних користувача
+        try {
+
+            const snap = await db.ref("users/" + uid).once("value");
+
+            if (snap.exists()) {
+
+                const user = snap.val();
+
+                localStorage.setItem(
+                    "userName",
+                    user.name || ""
+                );
+
+                localStorage.setItem(
+                    "userSurname",
+                    user.surname || ""
+                );
+
+            }
+
+        } catch (dbError) {
+
+            // Помилка бази не повинна скасовувати успішний вхід.
+            console.error("Помилка завантаження профілю:", dbError);
+
         }
 
+        localStorage.removeItem("showLoginAfterLogout");
 
-        // Після входу більше не показуємо режим
-        // "після виходу"
-        localStorage.removeItem(
-            "showLoginAfterLogout"
-        );
+        // Переходимо на головну тільки після завершення входу
+        window.location.replace("Головна.html");
 
+    } catch (error) {
 
-        window.location.replace(
-            "Головна.html"
-        );
+        console.error("Помилка авторизації:", error);
 
-    })
+        loginInProgress = false;
 
-    .catch((error) => {
+        button.disabled = false;
+        button.textContent = "Увійти";
 
-        console.log(error);
+        let message = "Не вдалося увійти.";
 
-        alert(
-            "Невірний Email або пароль."
-        );
+        if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+        ) {
+            message = "Невірний Email або пароль.";
+        } else if (error.code === "auth/invalid-email") {
+            message = "Неправильний формат Email.";
+        } else if (error.code === "auth/too-many-requests") {
+            message = "Забагато спроб. Спробуйте пізніше.";
+        } else if (error.code === "auth/network-request-failed") {
+            message = "Немає з'єднання з інтернетом.";
+        } else {
+            message = error.message;
+        }
 
-    });
+        alert(message);
+
+    }
 
 }
 
+// Запуск перевірки Firebase
+initializeAuth();
+
+
+// Service Worker
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/TruckPoint-UA/service-worker.js")
-            .then(() => {
-                console.log("Service Worker зареєстрований");
-            })
-            .catch(error => {
-                console.error("Service Worker:", error);
-            });
-    });
-}
-</script>
 
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register(
+            "/TruckPoint-UA/service-worker.js"
+        )
+        .then(() => {
+            console.log("Service Worker зареєстрований");
+        })
+        .catch(error => {
+            console.error("Service Worker:", error);
+        });
+
+    });
+
+}
+
+</script>
 
 </body>
 </html>
